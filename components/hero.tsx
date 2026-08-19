@@ -1,0 +1,141 @@
+'use client';
+
+import { motion } from 'motion/react';
+import { Search, MapPin, ChevronDown } from 'lucide-react';
+import { useState } from 'react';
+import dynamic from 'next/dynamic';
+
+const Hero3D = dynamic(() => import('./hero-3d'), { ssr: false });
+
+export function Hero() {
+  const [searchFocused, setSearchFocused] = useState(false);
+
+  const popularSearches = [
+    "House Cleaning", "Plumbing", "Tutoring", "Event Photography", "Web Development"
+  ];
+
+  const scrollToNext = () => {
+    document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const MARKETPLACE_URL = process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app';
+  const WORKER_PORTAL_URL = process.env.NEXT_PUBLIC_WORKER_PORTAL_URL || 'https://oja-worker-s-portal.vercel.app';
+
+  return (
+    <section className="relative min-h-screen bg-[var(--color-oja-dark)] text-white overflow-hidden flex flex-col items-center justify-center pt-24 pb-12">
+      <Hero3D />
+
+      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center mt-12 flex-1 flex flex-col items-center justify-center">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-5xl md:text-7xl font-serif font-bold tracking-tight mb-6 leading-tight"
+        >
+          Find trusted help.<br />Find real work.
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-12"
+        >
+          The marketplace connecting skilled workers with people who need things done, securely and transparently.
+        </motion.p>
+
+        {/* Dual CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="flex flex-col sm:flex-row items-center gap-4 justify-center mb-16"
+        >
+          <a
+            href={MARKETPLACE_URL}
+            className="skeuomorphic-btn text-oja-dark w-full sm:w-auto px-8 py-4 rounded-full font-bold text-lg hover:scale-105 active:scale-95 transition-all inline-block text-center"
+          >
+            I need help
+          </a>
+          <a
+            href={WORKER_PORTAL_URL}
+            className="liquid-glass text-white w-full sm:w-auto px-8 py-4 rounded-full font-bold text-lg hover:scale-105 active:scale-95 transition-all inline-block text-center"
+          >
+            I offer a service
+          </a>
+        </motion.div>
+
+        {/* Live Search Teaser */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="w-full max-w-2xl mx-auto relative"
+        >
+          <div className={`liquid-glass rounded-3xl flex items-center p-2 transition-all duration-300 ${searchFocused ? 'ring-4 ring-white/40' : ''}`}>
+            <div className="flex-1 flex items-center px-4 gap-3 border-r border-white/20">
+              <Search className="text-white" size={20} />
+              <input
+                type="text"
+                placeholder="What service do you need?"
+                className="w-full bg-transparent text-white focus:outline-none placeholder:text-white/70 py-2 md:py-3"
+                onFocus={() => setSearchFocused(true)}
+                onBlur={() => setTimeout(() => setSearchFocused(false), 200)}
+              />
+            </div>
+            <div className="hidden md:flex flex-1 items-center px-4 gap-3">
+              <MapPin className="text-white" size={20} />
+              <input
+                type="text"
+                placeholder="Location"
+                className="w-full bg-transparent text-white focus:outline-none placeholder:text-white/70 py-2 md:py-3"
+              />
+            </div>
+            <button className="skeuomorphic-btn text-oja-dark p-3 md:px-6 md:py-3 rounded-2xl font-bold transition-all hover:scale-105 active:scale-95">
+              <span className="hidden md:inline">Search</span>
+              <Search className="md:hidden" size={20} />
+            </button>
+          </div>
+
+          {/* Search Dropdown */}
+          {searchFocused && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden text-left z-20"
+            >
+              <div className="p-4 bg-gray-50 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                Trending Searches
+              </div>
+              <ul className="py-2">
+                {popularSearches.map((term, i) => (
+                  <li key={i}>
+                    <button className="w-full text-left px-6 py-3 hover:bg-gray-50 text-gray-700 flex items-center gap-3 transition-colors">
+                      <Search size={16} className="text-gray-400" />
+                      {term}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </motion.div>
+      </div>
+
+      <motion.button
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1, duration: 1 }}
+        onClick={scrollToNext}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 hover:text-white transition-colors"
+      >
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+        >
+          <ChevronDown size={32} />
+        </motion.div>
+      </motion.button>
+    </section>
+  );
+}
