@@ -14,6 +14,9 @@ const steps = [
 export function Pricing() {
   const [activeStep, setActiveStep] = useState(0);
 
+  const MARKETPLACE_URL = process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app';
+  const WORKER_PORTAL_URL = process.env.NEXT_PUBLIC_WORKER_PORTAL_URL || 'https://oja-worker-s-portal.vercel.app';
+
   return (
     <section id="pricing" className="py-24 bg-white relative">
       <div className="max-w-7xl mx-auto px-6">
@@ -25,20 +28,20 @@ export function Pricing() {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-12 items-center">
-          
+
           {/* Interactive Steps */}
           <div className="flex-1 w-full">
             <div className="relative">
               {/* Vertical line connecting steps */}
               <div className="absolute left-8 top-8 bottom-8 w-1 bg-gray-100 rounded-full hidden md:block" />
-              
+
               <div className="space-y-6">
                 {steps.map((step, index) => {
                   const Icon = step.icon;
                   const isActive = index === activeStep;
-                  
+
                   return (
-                    <button 
+                    <button
                       key={step.id}
                       onClick={() => setActiveStep(index)}
                       className={`relative w-full flex items-start gap-6 p-6 rounded-2xl transition-all text-left border ${isActive ? 'bg-oja-light border-oja-secondary/20 shadow-sm' : 'bg-white border-transparent hover:bg-gray-50'}`}
@@ -81,9 +84,12 @@ export function Pricing() {
                 <li className="flex gap-3"><CheckCircle size={20} className="text-oja-secondary shrink-0" /> Free to browse</li>
                 <li className="flex gap-3"><CheckCircle size={20} className="text-oja-secondary shrink-0" /> Escrow protection included</li>
               </ul>
-              <button className="w-full py-3 bg-white text-oja-dark rounded-xl font-bold hover:bg-gray-100 transition-colors shadow-lg active:scale-95">
+              <a
+                href={MARKETPLACE_URL}
+                className="w-full py-3 bg-white text-oja-dark rounded-xl font-bold hover:bg-gray-100 transition-colors shadow-lg active:scale-95 text-center inline-block"
+              >
                 Find Help
-              </button>
+              </a>
             </div>
 
             <div className="clay-panel text-oja-dark p-8 relative overflow-hidden group">
@@ -95,12 +101,15 @@ export function Pricing() {
                 <li className="flex gap-3"><CheckCircle size={20} className="text-oja-secondary shrink-0" /> Keep 90% of earnings</li>
                 <li className="flex gap-3"><CheckCircle size={20} className="text-oja-secondary shrink-0" /> Guaranteed payout</li>
               </ul>
-              <button className="w-full py-3 bg-oja-dark text-white rounded-xl font-bold hover:bg-black transition-colors shadow-lg active:scale-95">
+              <a
+                href={WORKER_PORTAL_URL}
+                className="w-full py-3 bg-oja-dark text-white rounded-xl font-bold hover:bg-black transition-colors shadow-lg active:scale-95 text-center inline-block"
+              >
                 Offer Services
-              </button>
+              </a>
             </div>
           </div>
-          
+
         </div>
       </div>
     </section>

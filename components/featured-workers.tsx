@@ -17,24 +17,26 @@ export function FeaturedWorkers() {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [selectedWorker, setSelectedWorker] = useState<typeof Workers[0] | null>(null);
 
+  const MARKETPLACE_URL = process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app';
+
   return (
     <section className="py-24 bg-gray-50 overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-6">
-        
+
         <div className="flex items-end justify-between mb-12">
           <div>
             <h2 className="text-3xl md:text-5xl font-serif font-bold text-oja-dark mb-4">Top Rated Pros</h2>
             <p className="text-gray-600 text-lg">Work with the best talent in your area.</p>
           </div>
           <div className="hidden md:flex gap-4">
-            <button 
-              onClick={() => { if(carouselRef.current) carouselRef.current.scrollBy({ left: -300, behavior: 'smooth' })}}
+            <button
+              onClick={() => { if (carouselRef.current) carouselRef.current.scrollBy({ left: -300, behavior: 'smooth' }) }}
               className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors text-oja-dark"
             >
               &larr;
             </button>
-            <button 
-              onClick={() => { if(carouselRef.current) carouselRef.current.scrollBy({ left: 300, behavior: 'smooth' })}}
+            <button
+              onClick={() => { if (carouselRef.current) carouselRef.current.scrollBy({ left: 300, behavior: 'smooth' }) }}
               className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors text-oja-dark"
             >
               &rarr;
@@ -42,13 +44,13 @@ export function FeaturedWorkers() {
           </div>
         </div>
 
-        <div 
+        <div
           ref={carouselRef}
           className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory hide-scrollbar"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {Workers.map((worker) => (
-            <motion.div 
+            <motion.div
               key={worker.id}
               whileHover={{ y: -4 }}
               onClick={() => setSelectedWorker(worker)}
@@ -62,7 +64,7 @@ export function FeaturedWorkers() {
               </div>
               <h3 className="text-xl font-bold text-oja-dark mb-1">{worker.name}</h3>
               <p className="text-oja-primary font-medium mb-3">{worker.skill}</p>
-              
+
               <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
                 <div className="flex items-center gap-1">
                   <Star size={16} className="text-oja-accent" fill="currentColor" />
@@ -82,20 +84,20 @@ export function FeaturedWorkers() {
       <AnimatePresence>
         {selectedWorker && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedWorker(null)}
               className="absolute inset-0 bg-oja-dark/60 backdrop-blur-sm"
             />
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               className="relative bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl"
             >
-              <button 
+              <button
                 onClick={() => setSelectedWorker(null)}
                 className="absolute top-4 right-4 z-10 w-10 h-10 bg-black/20 hover:bg-black/40 text-white rounded-full flex items-center justify-center transition-colors backdrop-blur-md"
               >
@@ -116,7 +118,7 @@ export function FeaturedWorkers() {
                 <h3 className="text-3xl font-serif font-bold text-oja-dark mb-1">{selectedWorker.name}</h3>
                 <p className="text-oja-primary font-medium text-lg mb-4">{selectedWorker.skill}</p>
                 <p className="text-gray-600 mb-8 leading-relaxed">{selectedWorker.bio}</p>
-                
+
                 <div className="flex items-center justify-between p-4 bg-gray-50 rounded-2xl mb-6">
                   <div>
                     <div className="text-sm text-gray-500 mb-1">Starting at</div>
@@ -130,9 +132,12 @@ export function FeaturedWorkers() {
                   </div>
                 </div>
 
-                <button className="w-full py-4 bg-oja-dark text-white rounded-xl font-bold text-lg hover:bg-black transition-colors shadow-lg active:scale-95">
+                <a
+                  href={`${MARKETPLACE_URL}/auth/signup`}
+                  className="w-full py-4 bg-oja-dark text-white rounded-xl font-bold text-lg hover:bg-black transition-colors shadow-lg active:scale-95 text-center inline-block"
+                >
                   Sign up to book {selectedWorker.name.split(' ')[0]}
-                </button>
+                </a>
               </div>
             </motion.div>
           </div>

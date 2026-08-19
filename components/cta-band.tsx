@@ -22,8 +22,8 @@ export function CtaBand() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isDismissed]);
 
-  const MARKETPLACE_URL = process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'http://localhost:3000';
-  const WORKER_PORTAL_URL = process.env.NEXT_PUBLIC_WORKER_PORTAL_URL || 'http://localhost:3002';
+  const MARKETPLACE_URL = process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app';
+  const WORKER_PORTAL_URL = process.env.NEXT_PUBLIC_WORKER_PORTAL_URL || 'https://oja-worker-s-portal.vercel.app';
 
   return (
     <AnimatePresence>

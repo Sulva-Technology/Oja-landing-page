@@ -15,6 +15,8 @@ const categories = [
 ];
 
 export function CategoryGrid() {
+  const MARKETPLACE_URL = process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app';
+
   return (
     <section id="categories" className="py-24 bg-oja-light">
       <div className="max-w-7xl mx-auto px-6">
@@ -23,17 +25,21 @@ export function CategoryGrid() {
             <h2 className="text-3xl md:text-5xl font-serif font-bold text-oja-dark mb-4">Popular Services</h2>
             <p className="text-gray-600 text-lg max-w-2xl">Find skilled professionals for any task, big or small. Get it done today.</p>
           </div>
-          <button className="text-oja-primary font-semibold hover:text-oja-secondary transition-colors whitespace-nowrap">
+          <a
+            href={MARKETPLACE_URL}
+            className="text-oja-primary font-semibold hover:text-oja-secondary transition-colors whitespace-nowrap inline-block"
+          >
             View All Categories &rarr;
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[160px] md:auto-rows-[180px] gap-4 md:gap-6">
           {categories.map((cat, index) => {
             const Icon = cat.icon;
             return (
-              <motion.button
+              <motion.a
                 key={index}
+                href={MARKETPLACE_URL}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-50px" }}
@@ -42,24 +48,22 @@ export function CategoryGrid() {
                 whileTap={{ scale: 0.95 }}
                 className={`group flex p-6 bg-white rounded-[32px] shadow-sm hover:shadow-xl transition-all border border-gray-100 overflow-hidden relative ${cat.bento}`}
               >
-                <div className={`rounded-full ${cat.bg} ${cat.color} flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 ${
-                  cat.bento.includes('col-span-2') && cat.bento.includes('row-span-2') ? 'w-24 h-24 absolute -right-4 -bottom-4 opacity-50' :
+                <div className={`rounded-full ${cat.bg} ${cat.color} flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 ${cat.bento.includes('col-span-2') && cat.bento.includes('row-span-2') ? 'w-24 h-24 absolute -right-4 -bottom-4 opacity-50' :
                   cat.bento.includes('row-span-1') && cat.bento.includes('flex-row') ? 'w-16 h-16 shrink-0' :
-                  'w-16 h-16'
-                }`}>
+                    'w-16 h-16'
+                  }`}>
                   <Icon size={cat.iconSize} />
                 </div>
-                <div className={`${
-                  cat.bento.includes('col-span-2') && cat.bento.includes('row-span-2') ? 'z-10 text-left' :
+                <div className={`${cat.bento.includes('col-span-2') && cat.bento.includes('row-span-2') ? 'z-10 text-left' :
                   cat.bento.includes('row-span-1') && cat.bento.includes('flex-row') ? 'text-left' :
-                  'text-center'
-                }`}>
+                    'text-center'
+                  }`}>
                   <span className={`font-bold text-oja-dark ${cat.bento.includes('col-span-2') && cat.bento.includes('row-span-2') ? 'text-4xl' : cat.bento.includes('flex-row') ? 'text-2xl' : 'text-lg'}`}>{cat.name}</span>
                   {cat.bento.includes('col-span-2') && cat.bento.includes('row-span-2') && (
                     <p className="text-gray-500 mt-2 text-lg">Top rated experts in your area.</p>
                   )}
                 </div>
-              </motion.button>
+              </motion.a>
             );
           })}
         </div>
