@@ -8,15 +8,15 @@ export function HowItWorks() {
   const [activeTab, setActiveTab] = useState<'buyers' | 'workers'>('buyers');
 
   const buyerSteps = [
-    { icon: Search, title: "Find the Right Help", desc: "Search trusted professionals and compare reviews, prices, and real availability near you.", color: "from-blue-500 to-cyan-500" },
-    { icon: UserCheck, title: "Book with Confidence", desc: "Chat, agree on details, and hire instantly through our secure platform. Escrow holds your funds safely.", color: "from-teal-500 to-emerald-500" },
-    { icon: CreditCard, title: "Pay Securely", desc: "Funds are held in escrow and only released when the job is done exactly right. Guaranteed.", color: "from-violet-500 to-purple-500" },
+    { icon: Search, title: "Find the Right Help", desc: "Search trusted professionals and compare reviews, prices, and real availability near you.", color: "from-blue-500 to-cyan-500", textColor: "text-blue-500" },
+    { icon: UserCheck, title: "Book with Confidence", desc: "Chat, agree on details, and hire instantly through our secure platform. Escrow holds your funds safely.", color: "from-teal-500 to-emerald-500", textColor: "text-teal-500" },
+    { icon: CreditCard, title: "Pay Securely", desc: "Funds are held in escrow and only released when the job is done exactly right. Guaranteed.", color: "from-violet-500 to-purple-500", textColor: "text-violet-500" },
   ];
 
   const workerSteps = [
-    { icon: Wrench, title: "List Your Services", desc: "Create a free profile showcasing your skills, past work portfolio, and your custom rates.", color: "from-orange-500 to-amber-500" },
-    { icon: CalendarCheck, title: "Accept Jobs", desc: "Get requests from local buyers and accept the jobs that fit your schedule and expertise.", color: "from-teal-500 to-emerald-500" },
-    { icon: DollarSign, title: "Get Paid Guaranteed", desc: "Escrow protection means you know the funds are there before you even begin the work.", color: "from-emerald-500 to-green-500" },
+    { icon: Wrench, title: "List Your Services", desc: "Create a free profile showcasing your skills, past work portfolio, and your custom rates.", color: "from-orange-500 to-amber-500", textColor: "text-orange-500" },
+    { icon: CalendarCheck, title: "Accept Jobs", desc: "Get requests from local buyers and accept the jobs that fit your schedule and expertise.", color: "from-teal-500 to-emerald-500", textColor: "text-teal-500" },
+    { icon: DollarSign, title: "Get Paid Guaranteed", desc: "Escrow protection means you know the funds are there before you even begin the work.", color: "from-emerald-500 to-green-500", textColor: "text-emerald-500" },
   ];
 
   const activeSteps = activeTab === 'buyers' ? buyerSteps : workerSteps;
@@ -105,7 +105,7 @@ export function HowItWorks() {
                       </div>
                       <div className={`w-24 h-24 rounded-3xl bg-gradient-to-br ${step.color} p-0.5 shadow-lg group-hover:scale-110 group-hover:shadow-xl transition-all duration-300`}>
                         <div className="w-full h-full bg-white rounded-[22px] flex items-center justify-center">
-                          <Icon size={36} className={`bg-gradient-to-br ${step.color} bg-clip-text`} style={{ color: 'transparent', WebkitBackgroundClip: 'text' }} />
+                          <Icon size={36} className={`${step.textColor}`} />
                         </div>
                       </div>
                     </div>
