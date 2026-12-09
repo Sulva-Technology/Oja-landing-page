@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect, useState, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, Preload, MeshTransmissionMaterial } from '@react-three/drei';
+import { Preload, MeshTransmissionMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 
 const COLORS = ['#028090', '#00A896', '#F9A826'];
@@ -177,14 +177,15 @@ export default function Hero3D() {
         gl={{ antialias: false, powerPreference: 'high-performance' }}
       >
         <Suspense fallback={null}>
-          <ambientLight intensity={0.5} />
+          <ambientLight intensity={0.9} />
+          <hemisphereLight args={['#ffffff', '#00A896', 0.8]} />
           <directionalLight position={[10, 10, 5]} intensity={1} color="#ffffff" />
           <directionalLight position={[-10, -10, -5]} intensity={0.5} color="#00A896" />
           <pointLight position={[0, -5, 10]} intensity={1} color="#F9A826" distance={20} />
           
           <Scene />
           
-          <Environment preset="city" />
+          {/* No <Environment>: drei's presets download an HDR file from a third-party CDN, which our CSP (rightly) blocks and which would make the page depend on someone else's server. Local lights above are enough. */}
           <Preload all />
         </Suspense>
       </Canvas>

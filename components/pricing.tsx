@@ -90,7 +90,7 @@ export function Pricing() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className={`text-[10px] font-black uppercase tracking-wider ${isActive ? 'text-oja-primary' : 'text-gray-400'}`}>Step {step.id}</span>
+                        <span className={`text-[10px] font-black uppercase tracking-wider ${isActive ? 'text-oja-primary' : 'text-gray-500'}`}>Step {step.id}</span>
                       </div>
                       <h3 className={`text-lg font-bold transition-colors leading-tight ${isActive ? 'text-oja-dark' : 'text-gray-500'}`}>
                         {step.title}
@@ -148,7 +148,7 @@ export function Pricing() {
               <div className="relative z-10 flex-1">
                 <span className="text-xs font-black uppercase tracking-wider text-oja-primary mb-4 block">For Workers</span>
                 <div className="text-5xl font-black text-oja-dark mb-1">10%</div>
-                <p className="text-gray-400 text-sm mb-8">Platform fee, only when you earn.</p>
+                <p className="text-gray-500 text-sm mb-8">Platform fee, only when you earn.</p>
                 <ul className="space-y-3 mb-10">
                   {['Free to register & list', 'Keep 90% of every job', 'Paid from escrow on confirmation', 'Build a verified profile'].map(item => (
                     <li key={item} className="flex gap-3 text-sm text-gray-600">

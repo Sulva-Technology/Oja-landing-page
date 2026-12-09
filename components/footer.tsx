@@ -45,7 +45,7 @@ export function Footer() {
           )}
         </div>
 
-        <div className="pt-8 border-t border-white/10 text-gray-500 text-xs">
+        <div className="pt-8 border-t border-white/10 text-gray-400 text-xs">
           <p>© {new Date().getFullYear()} Oja. All rights reserved.</p>
         </div>
       </div>

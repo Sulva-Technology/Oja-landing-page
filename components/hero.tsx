@@ -4,10 +4,21 @@ import { MARKETPLACE_URL, WORKER_PORTAL_URL } from '@/lib/links';
 
 import { motion } from 'motion/react';
 import { Search, MapPin, ChevronDown, ShieldCheck, Users, Zap } from 'lucide-react';
-import { useState } from 'react';
+import { Component, useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 
 const Hero3D = dynamic(() => import('./hero-3d'), { ssr: false });
+
+/** The 3D backdrop is decoration. If WebGL is missing or it throws, the page must still render. */
+class Decoration extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 const trustStats = [
   { icon: ShieldCheck, value: 'Escrow', label: 'Money held until you confirm the job' },
@@ -33,7 +44,9 @@ export function Hero() {
 
   return (
     <section className="relative min-h-screen bg-[var(--color-oja-dark)] text-white overflow-hidden flex flex-col items-center justify-center pt-24 pb-12">
-      <Hero3D />
+      <Decoration>
+        <Hero3D />
+      </Decoration>
 
       {/* Ambient glow rings */}
       <div className="absolute inset-0 pointer-events-none">
@@ -50,7 +63,7 @@ export function Hero() {
           className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-xs font-semibold mb-8 backdrop-blur-sm"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-          50,000+ jobs completed — and counting
+          Escrow-protected payments, ID-checked workers
         </motion.div>
 
         <motion.h1
@@ -145,6 +158,7 @@ export function Hero() {
             </div>
             <a
               href={`${MARKETPLACE_URL}?q=${encodeURIComponent(searchValue)}`}
+              aria-label="Search"
               className="skeuomorphic-btn text-oja-dark p-3 md:px-6 md:py-3 rounded-2xl font-bold transition-all hover:scale-105 active:scale-95 text-sm"
             >
               <span className="hidden md:inline">Search</span>
