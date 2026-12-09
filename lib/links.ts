@@ -9,5 +9,6 @@ export const WORKER_PORTAL_URL = strip(process.env.NEXT_PUBLIC_WORKER_PORTAL_URL
 
 // Optional: rendered only when configured, so there are never dead "#" links.
 export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL;
-export const TERMS_URL = process.env.NEXT_PUBLIC_TERMS_URL;
-export const PRIVACY_URL = process.env.NEXT_PUBLIC_PRIVACY_URL;
+// The built-in /terms and /privacy pages are used unless you point these at your own counsel-approved pages.
+export const TERMS_URL = process.env.NEXT_PUBLIC_TERMS_URL || '/terms';
+export const PRIVACY_URL = process.env.NEXT_PUBLIC_PRIVACY_URL || '/privacy';

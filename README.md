@@ -16,7 +16,9 @@ npm run typecheck && npm run lint && npm run build
 | --- | --- | --- |
 | `NEXT_PUBLIC_MARKETPLACE_URL` | production | "I need help" / "Find help" buttons |
 | `NEXT_PUBLIC_WORKER_PORTAL_URL` | production | "I offer a service" buttons |
-| `NEXT_PUBLIC_SUPPORT_EMAIL`, `NEXT_PUBLIC_TERMS_URL`, `NEXT_PUBLIC_PRIVACY_URL` | no | Footer links; each is rendered only if set, so there are no dead links |
+| `NEXT_PUBLIC_SUPPORT_EMAIL` | no | Shown in the footer and on the legal pages; omitted if unset |
+| `NEXT_PUBLIC_TERMS_URL`, `NEXT_PUBLIC_PRIVACY_URL` | no | Override the built-in `/terms` and `/privacy` pages |
+| `NEXT_PUBLIC_LEGAL_FINAL` | no | Set to `1` once counsel approves the built-in legal pages, to remove their "draft" banner |
 
 A production build **fails** if the two required URLs are missing, so a deployed page can never point at a stale host.
 
@@ -26,7 +28,7 @@ Everything on the page describes behaviour the platform actually has (escrow via
 dispute review, automatic bank payouts, a 10% worker fee by default). There are deliberately no invented user counts,
 star ratings, testimonials or sample worker profiles. Add real ones only when real data exists.
 
-Before launch the operator still needs to publish **Terms of Service** and a **Privacy Policy** and set the two URLs above.
+`/terms` and `/privacy` ship as **drafts** that describe what the platform actually does (escrow, 72 h auto-release, fees, data held, processors). They carry a visible "draft for legal review" banner. **A Nigerian lawyer must review them before launch**; then set `NEXT_PUBLIC_LEGAL_FINAL=1`. If you change product behaviour, update them.
 
 ## Deploy
 
