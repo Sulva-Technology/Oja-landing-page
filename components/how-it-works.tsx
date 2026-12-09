@@ -8,15 +8,15 @@ export function HowItWorks() {
   const [activeTab, setActiveTab] = useState<'buyers' | 'workers'>('buyers');
 
   const buyerSteps = [
-    { icon: Search, title: "Find the Right Help", desc: "Search trusted professionals and compare reviews, prices, and real availability near you.", color: "from-blue-500 to-cyan-500", textColor: "text-blue-500" },
-    { icon: UserCheck, title: "Book with Confidence", desc: "Chat, agree on details, and hire instantly through our secure platform. Escrow holds your funds safely.", color: "from-teal-500 to-emerald-500", textColor: "text-teal-500" },
-    { icon: CreditCard, title: "Pay Securely", desc: "Funds are held in escrow and only released when the job is done exactly right. Guaranteed.", color: "from-violet-500 to-purple-500", textColor: "text-violet-500" },
+    { icon: Search, title: "Find the Right Help", desc: "Search trusted professionals and compare reviews and prices, and see who covers your area.", color: "from-blue-500 to-cyan-500", textColor: "text-blue-500" },
+    { icon: UserCheck, title: "Book with Confidence", desc: "Send a booking request, chat about the details, and the worker accepts. Nothing is charged until they do.", color: "from-teal-500 to-emerald-500", textColor: "text-teal-500" },
+    { icon: CreditCard, title: "Pay Securely", desc: "You pay into escrow. The money is released only when you confirm the job is done — and if there is a problem, you can open a dispute.", color: "from-violet-500 to-purple-500", textColor: "text-violet-500" },
   ];
 
   const workerSteps = [
-    { icon: Wrench, title: "List Your Services", desc: "Create a free profile showcasing your skills, past work portfolio, and your custom rates.", color: "from-orange-500 to-amber-500", textColor: "text-orange-500" },
+    { icon: Wrench, title: "List Your Services", desc: "Create a free profile with your skills, location and rates, and get your ID verified.", color: "from-orange-500 to-amber-500", textColor: "text-orange-500" },
     { icon: CalendarCheck, title: "Accept Jobs", desc: "Get requests from local buyers and accept the jobs that fit your schedule and expertise.", color: "from-teal-500 to-emerald-500", textColor: "text-teal-500" },
-    { icon: DollarSign, title: "Get Paid Guaranteed", desc: "Escrow protection means you know the funds are there before you even begin the work.", color: "from-emerald-500 to-green-500", textColor: "text-emerald-500" },
+    { icon: DollarSign, title: "Get Paid Guaranteed", desc: "The client pays into escrow before you start, so you know the money is there. It is paid to your bank when they confirm.", color: "from-emerald-500 to-green-500", textColor: "text-emerald-500" },
   ];
 
   const activeSteps = activeTab === 'buyers' ? buyerSteps : workerSteps;

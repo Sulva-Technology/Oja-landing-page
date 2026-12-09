@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X } from 'lucide-react';
+import { MARKETPLACE_URL, WORKER_PORTAL_URL } from '@/lib/links';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -42,19 +43,19 @@ export function Navbar() {
             <Link href="#pricing" className="hover:opacity-70 transition-opacity">Pricing</Link>
             <div className="flex items-center gap-4 ml-4">
               <a
-                href={`${process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app'}/auth/signin`}
+                href={MARKETPLACE_URL}
                 className="hover:opacity-70 transition-opacity"
               >
-                Log In
+                Find help
               </a>
               <a
-                href={`${process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app'}/auth/signup`}
+                href={WORKER_PORTAL_URL}
                 className={`px-5 py-2.5 rounded-full font-semibold transition-all hover:scale-105 active:scale-95 ${scrolled
                   ? 'bg-oja-accent text-white shadow-md'
                   : 'bg-white text-oja-dark'
                   }`}
               >
-                Sign Up
+                Offer a service
               </a>
             </div>
           </nav>
@@ -83,18 +84,18 @@ export function Navbar() {
             <Link href="#pricing" onClick={() => setMobileMenuOpen(false)}>Pricing</Link>
             <hr className="border-gray-100" />
             <a
-              href={`${process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app'}/auth/signin`}
+              href={MARKETPLACE_URL}
               className="text-left py-2"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Log In
+              Find help
             </a>
             <a
-              href={`${process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app'}/auth/signup`}
+              href={WORKER_PORTAL_URL}
               className="bg-oja-accent text-white px-6 py-3 rounded-xl font-semibold shadow-md active:scale-95 transition-transform w-full text-center inline-block"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Sign Up
+              Offer a service
             </a>
           </motion.div>
         )}

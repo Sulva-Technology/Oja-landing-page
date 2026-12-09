@@ -7,11 +7,11 @@ import { ChevronDown } from 'lucide-react';
 const faqs = [
   { 
     q: "How does the escrow system work?", 
-    a: "When a buyer hires a worker, the agreed-upon funds are transferred to Oja's secure escrow account. The money is held safely until the worker completes the job. Once the buyer approves the work, the funds are instantly released to the worker. This ensures workers get paid and buyers get what they paid for."
+    a: "When a buyer hires a worker, the buyer pays the agreed price into escrow through Paystack. The money is held until the worker marks the job as done and the buyer confirms (or the review window passes), and then it is released to the worker. This ensures workers get paid and buyers get what they paid for."
   },
   { 
     q: "Are the workers verified?", 
-    a: "Yes. All workers undergo a background check and identity verification process before they can offer services on Oja. Look for the 'Verified' badge on a worker's profile for added peace of mind."
+    a: "Every worker uploads a government-issued ID that our team reviews manually before they appear in search. We do not run criminal background checks, so read reviews and use the in-app chat before you book."
   },
   { 
     q: "What if there is a dispute?", 
@@ -19,11 +19,11 @@ const faqs = [
   },
   { 
     q: "How do I get paid as a worker?", 
-    a: "Once a job is marked as complete and approved by the buyer, funds are released from escrow to your Oja wallet. You can then withdraw these funds directly to your connected bank account instantly."
+    a: "When you mark a job as done, the buyer is asked to confirm. Once they confirm (or the review window passes), your share is paid automatically to the Nigerian bank account you added and we verified. There is no wallet or withdrawal step."
   },
   { 
-    q: "Is Oja available in my city?", 
-    a: "We are currently operating in major metropolitan areas across the US and rapidly expanding. You can enter your zip code on the signup page to see if we have active buyers and workers in your area."
+    q: "Where is Oja available?",
+    a: "Oja currently operates in Nigeria, with payments in naira. Workers list the area they cover; search by service and location to see who is available near you."
   }
 ];
 

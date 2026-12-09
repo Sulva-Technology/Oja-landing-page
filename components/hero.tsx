@@ -1,17 +1,18 @@
 'use client';
 
+import { MARKETPLACE_URL, WORKER_PORTAL_URL } from '@/lib/links';
+
 import { motion } from 'motion/react';
-import { Search, MapPin, ChevronDown, ShieldCheck, Star, Users, Zap } from 'lucide-react';
+import { Search, MapPin, ChevronDown, ShieldCheck, Users, Zap } from 'lucide-react';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 
 const Hero3D = dynamic(() => import('./hero-3d'), { ssr: false });
 
 const trustStats = [
-  { icon: Users, value: '12,000+', label: 'Verified Workers' },
-  { icon: ShieldCheck, value: '100%', label: 'Escrow Protected' },
-  { icon: Star, value: '4.9★', label: 'Avg Rating' },
-  { icon: Zap, value: '< 2hrs', label: 'Avg Response' },
+  { icon: ShieldCheck, value: 'Escrow', label: 'Money held until you confirm the job' },
+  { icon: Users, value: 'ID-checked', label: 'Every listed worker is reviewed' },
+  { icon: Zap, value: 'Naira', label: 'Pay by card or transfer (Paystack)' },
 ];
 
 export function Hero() {
@@ -19,7 +20,7 @@ export function Hero() {
   const [searchValue, setSearchValue] = useState('');
 
   const popularSearches = [
-    "House Cleaning", "Plumbing", "Tutoring", "Event Photography", "Web Development"
+    "Cleaning", "Plumbing", "Electrical", "Painting", "Carpentry"
   ];
 
   const filteredSearches = popularSearches.filter(s =>
@@ -29,9 +30,6 @@ export function Hero() {
   const scrollToNext = () => {
     document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
   };
-
-  const MARKETPLACE_URL = process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app';
-  const WORKER_PORTAL_URL = process.env.NEXT_PUBLIC_WORKER_PORTAL_URL || 'https://oja-worker-s-portal.vercel.app';
 
   return (
     <section className="relative min-h-screen bg-[var(--color-oja-dark)] text-white overflow-hidden flex flex-col items-center justify-center pt-24 pb-12">
@@ -74,7 +72,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10"
         >
-          The marketplace connecting skilled workers with people who need things done — securely and transparently, with guaranteed escrow payment.
+          The marketplace connecting skilled workers with people who need things done — securely and transparently, with your payment held safely in escrow until the work is done.
         </motion.p>
 
         {/* Dual CTAs */}

@@ -1,14 +1,16 @@
 'use client';
 
+import { MARKETPLACE_URL, WORKER_PORTAL_URL } from '@/lib/links';
+
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Wallet, Lock, CheckCircle, HandCoins, ChevronRight, ArrowRight } from 'lucide-react';
 
 const steps = [
   { id: 1, icon: Wallet, title: "Agree & Fund", desc: "Buyer and worker agree on terms. Buyer funds the project upfront into Oja's secure escrow vault.", color: "bg-blue-500", light: "bg-blue-50 text-blue-600" },
-  { id: 2, icon: Lock, title: "Escrow Hold", desc: "Oja holds the funds securely. The worker knows the money is real and guaranteed before starting.", color: "bg-teal-500", light: "bg-teal-50 text-teal-600" },
+  { id: 2, icon: Lock, title: "Escrow Hold", desc: "Oja holds the funds securely. The worker only starts once the money is secured.", color: "bg-teal-500", light: "bg-teal-50 text-teal-600" },
   { id: 3, icon: CheckCircle, title: "Job Completed", desc: "The worker finishes the job and submits completion. The buyer reviews and approves the work.", color: "bg-violet-500", light: "bg-violet-50 text-violet-600" },
-  { id: 4, icon: HandCoins, title: "Payment Released", desc: "Funds are instantly released to the worker. Oja takes a flat 10% fee — fully transparent.", color: "bg-emerald-500", light: "bg-emerald-50 text-emerald-600" },
+  { id: 4, icon: HandCoins, title: "Payment Released", desc: "Funds are released to the worker when the buyer confirms (or automatically after the review window). Oja's fee is shown before you accept — no surprises.", color: "bg-emerald-500", light: "bg-emerald-50 text-emerald-600" },
 ];
 
 export function Pricing() {
@@ -21,9 +23,6 @@ export function Pricing() {
     }, 3000);
     return () => clearInterval(timer);
   }, []);
-
-  const MARKETPLACE_URL = process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app';
-  const WORKER_PORTAL_URL = process.env.NEXT_PUBLIC_WORKER_PORTAL_URL || 'https://oja-worker-s-portal.vercel.app';
 
   return (
     <section id="pricing" className="py-28 bg-white relative overflow-hidden">
@@ -128,7 +127,7 @@ export function Pricing() {
                 <div className="text-5xl font-black text-oja-accent mb-1">0%</div>
                 <p className="text-gray-400 text-sm mb-8">Zero fees for finding help.</p>
                 <ul className="space-y-3 mb-10">
-                  {['Free to post jobs', 'Free to browse pros', 'Escrow protection included', 'Dispute resolution support'].map(item => (
+                  {['Free to post jobs', 'Free to browse pros', 'Escrow protection included', 'Dispute review by our team'].map(item => (
                     <li key={item} className="flex gap-3 text-sm">
                       <CheckCircle size={16} className="text-teal-400 shrink-0 mt-0.5" />
                       {item}
@@ -149,9 +148,9 @@ export function Pricing() {
               <div className="relative z-10 flex-1">
                 <span className="text-xs font-black uppercase tracking-wider text-oja-primary mb-4 block">For Workers</span>
                 <div className="text-5xl font-black text-oja-dark mb-1">10%</div>
-                <p className="text-gray-400 text-sm mb-8">Flat fee, only when you earn.</p>
+                <p className="text-gray-400 text-sm mb-8">Platform fee, only when you earn.</p>
                 <ul className="space-y-3 mb-10">
-                  {['Free to register & list', 'Keep 90% of earnings', 'Guaranteed payout, always', 'Build a verified profile'].map(item => (
+                  {['Free to register & list', 'Keep 90% of every job', 'Paid from escrow on confirmation', 'Build a verified profile'].map(item => (
                     <li key={item} className="flex gap-3 text-sm text-gray-600">
                       <CheckCircle size={16} className="text-oja-secondary shrink-0 mt-0.5" />
                       {item}

@@ -1,23 +1,24 @@
 'use client';
 
+import { MARKETPLACE_URL } from '@/lib/links';
+
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Home, Sparkles, GraduationCap, PartyPopper, Scissors, MonitorSmartphone, Car, Paintbrush, ArrowRight } from 'lucide-react';
+import { Home, Sparkles, Wrench, Zap, Hammer, Paintbrush, Snowflake, Truck, ArrowRight } from 'lucide-react';
 
 const categories = [
-  { name: "Home Repair", icon: Home, color: "text-blue-600", bg: "bg-blue-50", border: "hover:border-blue-200", glow: "group-hover:shadow-blue-100", bento: "md:col-span-2 md:row-span-2 flex-col justify-end", iconSize: 48, count: "2,400+ pros" },
-  { name: "Cleaning", icon: Sparkles, color: "text-teal-600", bg: "bg-teal-50", border: "hover:border-teal-200", glow: "group-hover:shadow-teal-100", bento: "md:col-span-1 md:row-span-1 flex-col justify-center items-center", iconSize: 28, count: "1,800+ pros" },
-  { name: "Tutoring", icon: GraduationCap, color: "text-purple-600", bg: "bg-purple-50", border: "hover:border-purple-200", glow: "group-hover:shadow-purple-100", bento: "md:col-span-1 md:row-span-2 flex-col justify-center items-center", iconSize: 36, count: "900+ pros" },
-  { name: "Events", icon: PartyPopper, color: "text-orange-600", bg: "bg-orange-50", border: "hover:border-orange-200", glow: "group-hover:shadow-orange-100", bento: "md:col-span-2 md:row-span-1 flex-row items-center gap-6", iconSize: 32, count: "650+ pros" },
-  { name: "Beauty", icon: Scissors, color: "text-pink-600", bg: "bg-pink-50", border: "hover:border-pink-200", glow: "group-hover:shadow-pink-100", bento: "md:col-span-1 md:row-span-1 flex-col justify-center items-center", iconSize: 28, count: "740+ pros" },
-  { name: "Tech Help", icon: MonitorSmartphone, color: "text-indigo-600", bg: "bg-indigo-50", border: "hover:border-indigo-200", glow: "group-hover:shadow-indigo-100", bento: "md:col-span-1 md:row-span-1 flex-col justify-center items-center", iconSize: 28, count: "520+ pros" },
-  { name: "Auto Repair", icon: Car, color: "text-red-600", bg: "bg-red-50", border: "hover:border-red-200", glow: "group-hover:shadow-red-100", bento: "md:col-span-1 md:row-span-1 flex-col justify-center items-center", iconSize: 28, count: "390+ pros" },
-  { name: "Design", icon: Paintbrush, color: "text-yellow-600", bg: "bg-yellow-50", border: "hover:border-yellow-200", glow: "group-hover:shadow-yellow-100", bento: "md:col-span-1 md:row-span-1 flex-col justify-center items-center", iconSize: 28, count: "470+ pros" },
+  { name: "Plumbing", icon: Wrench, color: "text-blue-600", bg: "bg-blue-50", border: "hover:border-blue-200", glow: "group-hover:shadow-blue-100", bento: "md:col-span-2 md:row-span-2 flex-col justify-end", iconSize: 48, blurb: "Leaks, pipes, taps, water heaters" },
+  { name: "Cleaning", icon: Sparkles, color: "text-teal-600", bg: "bg-teal-50", border: "hover:border-teal-200", glow: "group-hover:shadow-teal-100", bento: "md:col-span-1 md:row-span-1 flex-col justify-center items-center", iconSize: 28, blurb: "Home & office" },
+  { name: "Electrical", icon: Zap, color: "text-yellow-600", bg: "bg-yellow-50", border: "hover:border-yellow-200", glow: "group-hover:shadow-yellow-100", bento: "md:col-span-1 md:row-span-2 flex-col justify-center items-center", iconSize: 36, blurb: "Wiring, inverters, generators" },
+  { name: "Handyman", icon: Hammer, color: "text-orange-600", bg: "bg-orange-50", border: "hover:border-orange-200", glow: "group-hover:shadow-orange-100", bento: "md:col-span-2 md:row-span-1 flex-row items-center gap-6", iconSize: 32, blurb: "Repairs, assembly and odd jobs" },
+  { name: "Painting", icon: Paintbrush, color: "text-pink-600", bg: "bg-pink-50", border: "hover:border-pink-200", glow: "group-hover:shadow-pink-100", bento: "md:col-span-1 md:row-span-1 flex-col justify-center items-center", iconSize: 28, blurb: "Interior, exterior, POP" },
+  { name: "Carpentry", icon: Home, color: "text-indigo-600", bg: "bg-indigo-50", border: "hover:border-indigo-200", glow: "group-hover:shadow-indigo-100", bento: "md:col-span-1 md:row-span-1 flex-col justify-center items-center", iconSize: 28, blurb: "Furniture, doors, wardrobes" },
+  { name: "AC & Appliance Repair", icon: Snowflake, color: "text-cyan-600", bg: "bg-cyan-50", border: "hover:border-cyan-200", glow: "group-hover:shadow-cyan-100", bento: "md:col-span-1 md:row-span-1 flex-col justify-center items-center", iconSize: 28, blurb: "ACs, fridges, washers" },
+  { name: "Moving & Delivery", icon: Truck, color: "text-red-600", bg: "bg-red-50", border: "hover:border-red-200", glow: "group-hover:shadow-red-100", bento: "md:col-span-1 md:row-span-1 flex-col justify-center items-center", iconSize: 28, blurb: "House moves and errands" },
 ];
 
 export function CategoryGrid() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const MARKETPLACE_URL = process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app';
 
   return (
     <section id="categories" className="py-28 bg-oja-light">
@@ -98,9 +99,9 @@ export function CategoryGrid() {
                     {cat.name}
                   </span>
                   {isHero && (
-                    <p className="text-gray-400 text-base mb-4">Top rated experts in your area.</p>
+                    <p className="text-gray-400 text-base mb-4">ID-checked professionals, paid only when you confirm.</p>
                   )}
-                  <span className={`text-xs font-semibold ${cat.color} opacity-80`}>{cat.count}</span>
+                  <span className={`text-xs font-semibold ${cat.color} opacity-80`}>{cat.blurb}</span>
                 </div>
               </motion.a>
             );

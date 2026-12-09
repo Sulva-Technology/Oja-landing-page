@@ -1,5 +1,7 @@
 'use client';
 
+import { MARKETPLACE_URL, WORKER_PORTAL_URL } from '@/lib/links';
+
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
@@ -22,9 +24,6 @@ export function CtaBand() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isDismissed]);
 
-  const MARKETPLACE_URL = process.env.NEXT_PUBLIC_MARKETPLACE_URL || 'https://oja-marketplace.vercel.app';
-  const WORKER_PORTAL_URL = process.env.NEXT_PUBLIC_WORKER_PORTAL_URL || 'https://oja-worker-s-portal.vercel.app';
-
   return (
     <AnimatePresence>
       {isVisible && (
@@ -44,7 +43,7 @@ export function CtaBand() {
 
             <div className="flex-1 text-center sm:text-left px-4">
               <h4 className="font-serif font-bold text-lg md:text-xl">Ready to get started?</h4>
-              <p className="text-sm text-gray-300 hidden sm:block">Join thousands of buyers and workers today.</p>
+              <p className="text-sm text-gray-300 hidden sm:block">Book a verified pro, or start earning.</p>
             </div>
 
             <div className="flex gap-2 w-full sm:w-auto">

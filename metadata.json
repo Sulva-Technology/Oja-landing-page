@@ -1,6 +1,0 @@
-{
-  "name": "Oja Marketplace",
-  "description": "Marketing landing page for Oja, a two-sided marketplace connecting workers and buyers.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
